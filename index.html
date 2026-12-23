@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yatırım Paneli</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<header><div><div class="eyebrow">KİŞİSEL FİNANS TAKİBİ</div><h1>Yatırım Paneli</h1><p>Portföyünü izle, alternatiflerle karşılaştır, uzun vadeli kararlarını ölç.</p></div><div class="header-actions"><button id="exportBtn" class="secondary">Yedeği indir</button><label class="button secondary">Yedek yükle<input id="importBackup" type="file" accept=".json" hidden></label></div></header>
+<nav><button class="tab active" data-tab="dashboard">Genel Bakış</button><button class="tab" data-tab="transactions">İşlemler</button><button class="tab" data-tab="prices">Fiyat Verileri</button><button class="tab" data-tab="comparison">Alternatif Karşılaştırma</button><button class="tab" data-tab="settings">Ayarlar</button></nav>
+<main>
+<section id="dashboard" class="view active">
+<div class="section-head"><div><h2>Portföy özeti</h2><p class="muted">Değerler, girdiğin işlemler ve son fiyat kayıtlarından hesaplanır.</p></div><span id="updatedAt" class="pill">Henüz veri yok</span></div>
+<div class="metrics"><article><span>Güncel portföy</span><strong id="totalValue">₺0</strong></article><article><span>Net yatırılan</span><strong id="invested">₺0</strong></article><article><span>Kâr / zarar</span><strong id="profit">₺0</strong></article><article><span>Basit getiri</span><strong id="returnPct">%0</strong></article></div>
+<div class="grid two"><article class="panel"><h3>Portföy dağılımı</h3><canvas id="allocationChart"></canvas></article><article class="panel"><h3>Enstrüman bazında değer</h3><canvas id="assetChart"></canvas></article></div>
+<article class="panel"><h3>Varlıklarım</h3><div class="table-wrap"><table><thead><tr><th>Enstrüman</th><th>Net miktar</th><th>Son fiyat</th><th>Güncel değer</th><th>Net yatırılan</th><th>Kâr / zarar</th></tr></thead><tbody id="portfolioRows"></tbody></table></div></article>
+</section>
+<section id="transactions" class="view">
+<div class="section-head"><div><h2>İşlem kayıtları</h2><p class="muted">Banka hesabına bağlanmaz. Ekstre CSV'si içe aktarılabilir; elle kayıt da yapılabilir.</p></div></div>
+<form id="txForm" class="panel form-grid">
+<label>Tarih<input type="date" id="txDate" required></label><label>Enstrüman<select id="txAsset"></select></label><label>İşlem türü<select id="txType"><option>Alış</option><option>Satış</option><option>Temettü</option><option>Masraf</option></select></label><label>Miktar<input type="number" id="txQty" step="0.000001" min="0" required></label><label>Birim fiyat (TL)<input type="number" id="txPrice" step="0.000001" min="0" required></label><label>Masraf (TL)<input type="number" id="txFee" step="0.01" min="0" value="0"></label><label class="wide">Not<input id="txNote" placeholder="İsteğe bağlı"></label><button class="primary" type="submit">İşlemi kaydet</button>
+</form>
+<div class="toolbar"><label class="button secondary">CSV işlem aktar<input id="txCsv" type="file" accept=".csv" hidden></label><button id="downloadTxCsv" class="secondary">İşlemleri CSV indir</button></div>
+<article class="panel"><div class="table-wrap"><table><thead><tr><th>Tarih</th><th>Enstrüman</th><th>Tür</th><th>Miktar</th><th>Fiyat</th><th>Masraf</th><th>İşlem</th></tr></thead><tbody id="txRows"></tbody></table></div></article>
+</section>
+<section id="prices" class="view">
+<div class="section-head"><div><h2>Fiyat verileri</h2><p class="muted">Tarihsel fiyatlar burada saklanır. Fiyatı güncellemeden performans hesaplanamaz.</p></div></div>
+<form id="priceForm" class="panel form-grid"><label>Tarih<input type="date" id="priceDate" required></label><label>Enstrüman<select id="priceAsset"></select></label><label>Fiyat (TL)<input type="number" id="priceValue" min="0" step="0.000001" required></label><label>Kaynak<input id="priceSource" placeholder="Örn. TEFAS, TCMB"></label><button class="primary">Fiyat ekle</button></form>
+<div class="toolbar"><label class="button secondary">CSV fiyat aktar<input id="priceCsv" type="file" accept=".csv" hidden></label><button id="downloadPriceCsv" class="secondary">Fiyatları CSV indir</button></div>
+<article class="panel"><div class="table-wrap"><table><thead><tr><th>Tarih</th><th>Enstrüman</th><th>Fiyat</th><th>Kaynak</th><th></th></tr></thead><tbody id="priceRows"></tbody></table></div></article>
+</section>
+<section id="comparison" class="view">
+<div class="section-head"><div><h2>Alternatif yatırım karşılaştırması</h2><p class="muted">Her alış işleminin tutarını aynı tarihte seçtiğin alternatifte değerlendirmişiz gibi hesaplar.</p></div></div>
+<div class="panel form-grid"><label>Alternatif enstrüman<select id="alternativeAsset"></select></label><div class="hint wide">Hesap, alış işlemlerini ve ilgili tarihteki mevcut fiyat kayıtlarını kullanır. Vergi, fon giderleri, temettü yeniden yatırımı ve satış zamanlaması henüz dahil değildir.</div></div>
+<div class="metrics"><article><span>Gerçek portföy güncel değer</span><strong id="actualCompare">₺0</strong></article><article><span>Alternatif senaryo değeri</span><strong id="altCompare">₺0</strong></article><article><span>Alternatif farkı</span><strong id="altDiff">₺0</strong></article></div>
+<article class="panel"><div class="table-wrap"><table><thead><tr><th>Alış tarihi</th><th>Gerçek alış tutarı</th><th>Alternatif alış fiyatı</th><th>Varsayımsal miktar</th><th>Son fiyat</th><th>Bugünkü değer</th></tr></thead><tbody id="comparisonRows"></tbody></table></div></article>
+</section>
+<section id="settings" class="view">
+<h2>Ayarlar ve veri bağlantıları</h2><article class="panel"><h3>Varlık listesi</h3><p class="muted">İlk kurulum listesi. İstediğin enstrümanları ekleyebilirsin.</p><form id="assetForm" class="inline-form"><input id="newAsset" placeholder="Yeni enstrüman adı" required><button class="primary">Ekle</button></form><div id="assetList" class="chips"></div></article>
+<article class="panel"><h3>Bulut senkronizasyonu</h3><p>Bu ilk sürüm verileri tarayıcıda saklar. Cihazlar arası eşitleme için ücretsiz Supabase projesi ve proje anahtarları gerekir. Anahtarları GitHub'a herkese açık şekilde koymayacağız.</p><p class="muted">GitHub Pages tek başına veri tabanı değildir. Sonraki adımda güvenli bulut eşitlemesini kuracağız.</p></article>
+<article class="panel"><h3>Otomatik piyasa verisi</h3><p>TEFAS, BIST ve bazı piyasa kaynakları tarayıcıdan doğrudan erişime (CORS), kullanım şartlarına veya API anahtarına kısıt koyabilir. Bu nedenle bu sürümde sahte otomatik fiyat üretmiyoruz. Kaynak bağlantılarını doğrulayıp güvenilir veri aktarımını sonraki entegrasyon aşamasında kuracağız.</p><ul><li><a href="https://www.tefas.gov.tr/" target="_blank" rel="noreferrer">TEFAS</a> – yatırım fonları</li><li><a href="https://evds2.tcmb.gov.tr/" target="_blank" rel="noreferrer">TCMB EVDS</a> – döviz ve ekonomik seriler</li><li><a href="https://www.borsaistanbul.com/" target="_blank" rel="noreferrer">Borsa İstanbul</a> – borsa verileri</li><li><a href="https://data.tuik.gov.tr/" target="_blank" rel="noreferrer">TÜİK</a> – enflasyon</li></ul></article>
+</section>
+</main><footer>Veriler yerel tarayıcıda saklanır. Düzenli yedek al. Bu araç yatırım tavsiyesi vermez.</footer>
+<script src="app.js"></script>
+</body></html>
