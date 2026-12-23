@@ -1,4 +1,101 @@
 {
-  "updated_at": null,
-  "prices": []
+  "updated_at": "2026-12-23T07:42:15+00:00",
+  "prices": [
+    {
+      "date": "2026-12-14",
+      "asset": "AFA",
+      "value": 1.200859,
+      "source": "TEFAS"
+    },
+    {
+      "date": "2026-12-14",
+      "asset": "İSEDAK 50",
+      "value": 58.025169,
+      "source": "TEFAS"
+    },
+    {
+      "date": "2026-12-15",
+      "asset": "AFA",
+      "value": 1.214193,
+      "source": "TEFAS"
+    },
+    {
+      "date": "2026-12-15",
+      "asset": "İSEDAK 50",
+      "value": 58.351665,
+      "source": "TEFAS"
+    },
+    {
+      "date": "2026-12-16",
+      "asset": "AFA",
+      "value": 1.200829,
+      "source": "TEFAS"
+    },
+    {
+      "date": "2026-12-16",
+      "asset": "İSEDAK 50",
+      "value": 58.158263,
+      "source": "TEFAS"
+    },
+    {
+      "date": "2026-12-17",
+      "asset": "AFA",
+      "value": 1.187033,
+      "source": "TEFAS"
+    },
+    {
+      "date": "2026-12-17",
+      "asset": "İSEDAK 50",
+      "value": 57.618404,
+      "source": "TEFAS"
+    },
+    {
+      "date": "2026-12-18",
+      "asset": "AFA",
+      "value": 1.214882,
+      "source": "TEFAS"
+    },
+    {
+      "date": "2026-12-18",
+      "asset": "İSEDAK 50",
+      "value": 57.853664,
+      "source": "TEFAS"
+    },
+    {
+      "date": "2026-12-21",
+      "asset": "AFA",
+      "value": 1.240219,
+      "source": "TEFAS"
+    },
+    {
+      "date": "2026-12-21",
+      "asset": "İSEDAK 50",
+      "value": 57.768052,
+      "source": "TEFAS"
+    },
+    {
+      "date": "2026-12-22",
+      "asset": "AFA",
+      "value": 1.266777,
+      "source": "TEFAS"
+    },
+    {
+      "date": "2026-12-22",
+      "asset": "İSEDAK 50",
+      "value": 58.168984,
+      "source": "TEFAS"
+    },
+    {
+      "date": "2026-12-23",
+      "asset": "AFA",
+      "value": 1.259025,
+      "source": "TEFAS"
+    },
+    {
+      "date": "2026-12-23",
+      "asset": "İSEDAK 50",
+      "value": 58.120788,
+      "source": "TEFAS"
+    }
+  ]
 }
