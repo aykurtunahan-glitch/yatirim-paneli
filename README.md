@@ -1,35 +1,27 @@
-# Yatırım Paneli – ilk sürüm
+# Yatırım Paneli – otomatik TEFAS fiyatları (ilk entegrasyon)
 
-## Çalıştırma
-- `index.html` dosyasını tarayıcıda açın veya GitHub Pages'e yükleyin.
-- Grafikler için internet bağlantısı gerekir (Chart.js CDN).
-- Veriler şu anda kullanılan tarayıcının `localStorage` alanında tutulur.
+## GitHub'a yükleme
+Bu paketin içeriğini mevcut `yatirim-paneli` deposunun köküne yükleyip mevcut dosyaların üzerine yazın:
+- `index.html`
+- `style.css`
+- `app.js`
+- `.github/workflows/update-prices.yml`
+- `scripts/update_tefas.py`
+- `data/prices.json`
 
-## CSV biçimleri
-İşlemler CSV (başlık satırı ardından):
-`tarih;enstruman;islem;adet;fiyat;masraf`
-Örnek:
-`2026-12-23;ZPX30;Alış;10;188.15;2.50`
+Windows'ta `.github` klasörü gizli olabilir. Dosya Gezgini > Görünüm > Gizli öğeler seçeneğini açın. Klasörün depo köküne `.github/workflows/update-prices.yml` olarak gittiğinden emin olun.
 
-Fiyat CSV:
-`tarih;enstruman;fiyat;kaynak`
-Örnek:
-`2026-12-23;ZPX30;188.15;TEFAS`
+## Otomatik çalışma
+GitHub Actions iş akışı hafta içi her gün 17:30 UTC (Türkiye saatiyle 20:30) çalışır; ayrıca Actions sekmesinden elle çalıştırılabilir. `workflow_dispatch` elle başlatmayı sağlar.
 
-Tarih biçimi `YYYY-MM-DD` olmalı. CSV aktarımında sütun sırası korunmalı.
+İlk sürüm TEFAS fon verisini `tefas-crawler` açık kaynak Python paketinin güncel istemcisi üzerinden alır. TEFAS servis yapısı değişebilir; Actions sekmesinde hata olursa log kontrol edilmelidir. Kodlar: ZPX30 (BYF), AFA (YAT), ZSF (YAT). Fon kodu/ tür eşleşmesi TEFAS'ta doğrulanamazsa ilgili fon için veri yazılmaz; uydurma fiyat üretilmez.
 
-## Önemli sınırlamalar
-- Bu sürüm banka hesabına bağlanmaz ve otomatik fiyat API'si henüz entegre değildir.
-- Fiyatlar CSV veya form ile girilir; otomatik veri sağlayıcı entegrasyonu sonraki aşamadır.
-- Tarayıcı yerel depolaması cihazlar arasında senkronize olmaz. GitHub Pages yalnızca barındırma sağlar; bulut senkronizasyonu için Supabase gibi bir veritabanı ayrıca yapılandırılmalıdır.
-- Alternatif karşılaştırma basit birikim senaryosudur; satış, temettü yeniden yatırımı, vergi, masraf ve enflasyon düzeltmesi kapsam dışıdır.
-- Gerçek para yatırımı kararı için değil, kayıt ve analiz amaçlıdır.
+## Uygulama davranışı
+Panel `data/prices.json` dosyasını açılışta okur ve fiyatları yerel kayıtlarına ekler. Kullanıcı girişi yapılan işlemler tarayıcıda kalır. Otomatik fiyatlar ortak depodaki JSON'dan gelir.
 
-## Yayınlama (ücretsiz başlangıç)
-1. GitHub'da boş bir repository oluşturun.
-2. Bu klasördeki dosyaları repository köküne yükleyin.
-3. Settings → Pages → Deploy from a branch → `main` / root seçin.
-4. Verilerinizi düzenli olarak JSON yedeğiyle indirin.
-
-## Güvenlik
-Banka parolası, API gizli anahtarı veya kişisel finansal erişim bilgisi bu statik uygulamaya yazılmamalıdır.
+## Kapsam ve sınırlar
+- Bu adım yalnızca TEFAS'taki fon fiyatları içindir.
+- Gram altın, USD/TRY, BIST 30 ve hisse fiyatları henüz otomatik değildir; sonraki adımda resmî/açık veri kaynakları ve lisans/erişim koşulları ayrıca bağlanacaktır.
+- TCMB EVDS API erişimi için EVDS üyeliği ve API anahtarı gerekir; anahtar tarayıcı koduna veya herkese açık GitHub deposuna konmamalıdır.
+- GitHub Actions günlük çalışır; anlık fiyat akışı değildir. İlk çalıştırmadan sonra Actions logunu kontrol edin.
+- Yerel işlem verileri cihazlar arasında senkronize olmaz. Bulut veritabanı ayrı aşamadır.
