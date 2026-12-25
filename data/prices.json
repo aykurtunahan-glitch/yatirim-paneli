@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T18:01:55+00:00",
+  "updated_at": "2026-12-25T17:57:13+00:00",
   "prices": [
     {
       "date": "2026-12-14",
@@ -107,6 +107,18 @@
       "date": "2026-12-24",
       "asset": "İSEDAK 50",
       "value": 58.017551,
+      "source": "TEFAS"
+    },
+    {
+      "date": "2026-12-25",
+      "asset": "AFA",
+      "value": 1.277267,
+      "source": "TEFAS"
+    },
+    {
+      "date": "2026-12-25",
+      "asset": "İSEDAK 50",
+      "value": 58.261539,
       "source": "TEFAS"
     }
   ]
